@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import ContactForm from '../components/ContactForm.astro';
+import CaptureMoments from '../components/CaptureMoments.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<BaseLayout title="Contact Me - EFBH Film & Videography" page="contact">
+  <Nav currentContact />
+  <div class="section_contact">
+    <div class="padding-global">
+      <div class="container-large">
+        <div class="contact-component">
+          <div class="contact_header text-align-center">
+            <h1 class="heading-style-h1 is-contact">Get in Touch</h1>
+          </div>
+          <div class="max-width-medium align-center">
+            <div class="contact_form">
+              <ContactForm />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <CaptureMoments currentContact />
+  <Footer />
+</BaseLayout>

@@ -1,0 +1,85 @@
+---
+import '../styles/normalize.css';
+import '../styles/webflow.css';
+import '../styles/site.css';
+import '../styles/overrides.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Page-level animations to register (see src/scripts/ix/timelines.ts). */
+  page?: 'home' | 'contact' | 'other';
+}
+
+const {
+  title,
+  description = 'Golf-led, story-driven photo and video. Cinematic, human-centred film and photography for golf, outdoor and founder-led brands, from creative planning to final delivery.',
+  page = 'other',
+} = Astro.props;
+
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const ogImage = Astro.site ? new URL('/images/og-image.jpg', Astro.site).href : '/images/og-image.jpg';
+const GA_ID = 'G-B8628LG0RN';
+---
+
+<!doctype html>
+<html lang="en" data-page={page}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/webclip.png" />
+
+    <link rel="preload" href="/fonts/Chunko-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/CabinetGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!--
+      Elements the entrance animations reveal stay hidden until the animation
+      runner has set their start state (it adds .w-mod-ix3), so nothing flashes.
+      Same rules the Webflow site used.
+    -->
+    <style is:inline>
+      html.w-mod-js:not(.w-mod-ix3) :is(.heading-style-h1, .hero-icon, .hero-subtitle-text, .hero_bottom, .nav_component, .nav_link > *, .page-headings.text-align-center > *, .section_hero, .cta-video_background, .cta_content .text-style-allcaps, .button-wrap, .photo-wrap_first, .photo-wrap_second, .photo-wrap_third, .is-word.is-1, .is-word) {
+        visibility: hidden !important;
+      }
+    </style>
+    <script is:inline>
+      (function (w, d) {
+        var n = d.documentElement;
+        n.className += ' w-mod-js';
+        if ('ontouchstart' in w || (w.DocumentTouch && d instanceof w.DocumentTouch)) n.className += ' w-mod-touch';
+        // Never leave content hidden if the animation script fails to load.
+        setTimeout(function () { n.classList.add('w-mod-ix3'); }, 4000);
+      })(window, document);
+    </script>
+
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+    <script is:inline define:vars={{ GA_ID }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', GA_ID);
+    </script>
+  </head>
+  <body class="body">
+    <div class="page-wrapper">
+      <main class="main-wrapper">
+        <slot />
+      </main>
+    </div>
+    <script>
+      import '../scripts/main';
+    </script>
+  </body>
+</html>

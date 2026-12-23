@@ -1,0 +1,44 @@
+---
+/** The animated "rolling text" button used across the site. */
+import Img from './Img.astro';
+
+interface Props {
+  href?: string;
+  label: string;
+  icon?: 'logo' | 'play';
+  /** Render a <button type="submit"> instead of a link. */
+  submit?: boolean;
+  current?: boolean;
+}
+
+const { href = '#', label, icon = 'logo', submit = false, current = false } = Astro.props;
+const classes = ['button', 'w-inline-block', { 'w--current': current }];
+---
+
+{
+  submit ? (
+    <button type="submit" class:list={classes}>
+      <div class="button-text">
+        <div class="button_text">{label}</div>
+        <div class="button-text-animation" aria-hidden="true">
+          <div class="button_text">{label}</div>
+        </div>
+      </div>
+      <Img src="efbh-icon-white.png" class="button-image" />
+    </button>
+  ) : (
+    <a href={href} class:list={classes} aria-current={current ? 'page' : undefined}>
+      <div class="button-text">
+        <div class="button_text">{label}</div>
+        <div class="button-text-animation" aria-hidden="true">
+          <div class="button_text">{label}</div>
+        </div>
+      </div>
+      {icon === 'play' ? (
+        <Img src="play-icon.png" class="button-image is-play" />
+      ) : (
+        <Img src="efbh-icon-white.png" class="button-image" />
+      )}
+    </a>
+  )
+}

@@ -1,0 +1,57 @@
+---
+import Button from './Button.astro';
+import { navLinks } from '../data/site';
+
+interface Props {
+  /** On the home page links are same-page anchors; elsewhere they point back home. */
+  home?: boolean;
+  currentContact?: boolean;
+}
+const { home = false, currentContact = false } = Astro.props;
+const base = home ? '' : '/';
+---
+
+<div class="nav_component w-nav" role="banner" data-collapse="medium">
+  <div class="padding-global">
+    <div class="nav-wrap">
+      <a href={`${base}#hero-homepage`} class="nav_brand w-inline-block">
+        <div class="logo">EFBH&nbsp;FILMS</div>
+      </a>
+      <nav role="navigation" class="nav-menu w-nav-menu" id="nav-menu">
+        <div class="nav-menu_wrap">
+          <div class="nav-left">
+            <div class="nav_divider is--black"></div>
+            {
+              navLinks.map((link) => (
+                <a href={`${base}${link.hash}`} class="nav_link w-inline-block">
+                  <div class="nav-button_text">
+                    <div class="navbar-link-text">{link.label}</div>
+                  </div>
+                  <div class="nav-button_text is-absolute" aria-hidden="true">
+                    <div class="navbar-link-text">{link.label}</div>
+                  </div>
+                </a>
+              ))
+            }
+          </div>
+        </div>
+        <div class="hide-tablet">
+          <Button href="/contact/" label="Work with me" current={currentContact} />
+        </div>
+      </nav>
+      <button type="button" class="nav_button w-nav-button" aria-label="Menu" aria-controls="nav-menu" aria-expanded="false">
+        <div class="menu-icon4">
+          <div class="menu-icon4_wrapper">
+            <div class="menu-icon4_line-top"></div>
+            <div class="menu-icon4_line-middle">
+              <div class="menu-icon4_line-middle-top"></div>
+              <div class="menu-icon4_line-middle-base"></div>
+            </div>
+            <div class="menu-icon4_line-bottom"></div>
+          </div>
+        </div>
+      </button>
+    </div>
+    <div class="container-large"></div>
+  </div>
+</div>

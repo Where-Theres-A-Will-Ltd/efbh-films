@@ -1,0 +1,23 @@
+---
+import Img from './Img.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="padding-global">
+    <div class="footer-wrap text-align-center">
+      <div class="footer_component">
+        <div class="footer-text">efbh</div>
+        <Img src="efbh-icon-large.png" sizes="100vw" class="footer-image" />
+      </div>
+      <div class="footer_base opacity_40">
+        <div class="text-size-regular">
+          Copyright © {year} Edward Frederick Bruce Harvey photographer &amp; videographer. All rights reserved unless explicitly stated otherwise.
+        </div>
+        <div class="text-size-regular">
+          <a href="https://where-theres-will.com/" class="made-by-will_link">Made by Will.</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
