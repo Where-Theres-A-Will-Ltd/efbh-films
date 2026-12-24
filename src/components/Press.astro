@@ -1,0 +1,19 @@
+---
+import CardGrid from './CardGrid.astro';
+import { press } from '../data/site';
+---
+
+<section id="press" class="section_location">
+  <div class="padding-global">
+    <div class="container-medium">
+      <div class="margin-bottom margin-large">
+        <div class="align-center">
+          <div class="page-headings text-align-center">
+            <h2 class="font-chunko text-size-huge text-color-secondary">in the press</h2>
+          </div>
+        </div>
+      </div>
+      <CardGrid items={press} gridClass="press_grid" />
+    </div>
+  </div>
+</section>

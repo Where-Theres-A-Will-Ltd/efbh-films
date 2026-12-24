@@ -1,0 +1,26 @@
+---
+/** Image cards with a title, used for the services ("Work") and press grids. */
+import Img from './Img.astro';
+
+interface Props {
+  items: { title: string; image: string }[];
+  gridClass: 'work_grid' | 'press_grid';
+}
+const { items, gridClass } = Astro.props;
+---
+
+<div class:list={['w-layout-grid', gridClass]}>
+  {
+    items.map((item) => (
+      <div class="location_card is-left">
+        <div class="work_card-wrapper">
+          <div class="location_card_content">
+            <div class="text-style-allcaps font-chunko text-size-huge">{item.title}</div>
+          </div>
+        </div>
+        <Img src={item.image} class="img_cover" alt="" sizes="(max-width: 479px) 93vw, (max-width: 767px) 95vw, (max-width: 991px) 92vw, 47vw" />
+        <div class="video-overlay" />
+      </div>
+    ))
+  }
+</div>

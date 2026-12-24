@@ -1,0 +1,48 @@
+---
+import Img from './Img.astro';
+---
+
+<div id="hero-homepage" class="section_hero">
+  <div class="padding-global">
+    <div class="container-large">
+      <div class="hero-component">
+        <div class="hero_content">
+          <div class="hero_content-top">
+            <Img src="efbh-icon-sand.png" class="hero-icon" loading="eager" />
+            <h1 class="heading-style-h1 font-chunko hero" aria-label="EFBH">
+              <span class="is-word is-1">E</span><span class="is-word is-2">F</span><span class="is-word is-3">B</span><span class="is-word is-4">H</span>
+            </h1>
+          </div>
+          <div class="hero-subtitle">
+            <p class="hero-subtitle-text">
+              Golf-led, story-driven photo &amp; video.<br /><br />I create cinematic, human-centred content for golf, outdoor and founder-led brands — from creative planning and production through to final delivery.
+            </p>
+          </div>
+        </div>
+        <a href="#showreel" class="hero_bottom w-inline-block">
+          <div class="text-size-regular">See showreel</div>
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-background">
+    <div class="background-video w-background-video w-background-video-atom">
+      <video
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        poster="/videos/Hero-video_Compressed-poster-00001.jpg"
+        style="background-image:url(/videos/Hero-video_Compressed-poster-00001.jpg)"
+        aria-hidden="true">
+        <source src="/videos/Hero-video_Compressed-transcode.mp4" type="video/mp4" />
+        <source src="/videos/Hero-video_Compressed-transcode.webm" type="video/webm" />
+      </video>
+      <div class="video-overlay light"></div>
+    </div>
+    <div class="video-placeholder">
+      <Img src="hero-video-placeholder.png" class="image is-radius" sizes="(max-width: 479px) 93vw, (max-width: 767px) 96vw, (max-width: 991px) 97vw, 100vw" />
+    </div>
+  </div>
+</div>

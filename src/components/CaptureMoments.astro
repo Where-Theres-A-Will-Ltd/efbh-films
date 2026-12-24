@@ -1,0 +1,22 @@
+---
+import Button from './Button.astro';
+import YouTubeBackground from './YouTubeBackground.astro';
+import { captureVideo } from '../data/site';
+
+interface Props {
+  currentContact?: boolean;
+}
+const { currentContact = false } = Astro.props;
+---
+
+<section id="capture-mask" class="section_capture-moments">
+  <div class="video-mask_wrapper">
+    <img src="/images/capture-your-moment-creme.svg" loading="lazy" alt="Capture your moment" class="video-text-mask" />
+    <YouTubeBackground id={captureVideo.youtubeId} title={captureVideo.title} />
+  </div>
+  <div class="margin-top margin-medium">
+    <div class="button-group is-center">
+      <Button href="/contact/" label="Work with me" current={currentContact} />
+    </div>
+  </div>
+</section>

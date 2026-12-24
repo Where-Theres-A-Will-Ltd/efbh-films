@@ -1,0 +1,68 @@
+/*
+  Rebuild-specific rules. Everything else in site.css is the original
+  Webflow stylesheet, kept as-is so the site looks the same.
+*/
+
+/* Astro wraps optimised images in <picture>; keep layout identical to a bare <img>. */
+picture {
+  display: contents;
+}
+
+picture > source {
+  display: none;
+}
+
+/*
+  Astro adds width/height attributes to images (good for layout stability).
+  Webflow's images had none, so neutralise them and let the site CSS size images
+  exactly as before. Class rules in site.css still win where they set a size.
+*/
+img {
+  width: auto;
+  height: auto;
+}
+
+/* Replaces Webflow's per-element grid ids on the client logos. */
+.logo_wrapper.is-centered {
+  place-self: center;
+}
+
+/* Webflow scrolled same-page anchors smoothly with JS. */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Submit button is a real <button> now; strip native button chrome. */
+button.button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+}
+
+/* FAQ answers start closed, as Webflow's interaction set them on load. */
+.faq1_answer {
+  height: 0;
+  overflow: hidden;
+}
+
+/* The menu toggle is a real <button> now; strip native button chrome. */
+button.w-nav-button {
+  border: 0;
+  background-color: transparent;
+  font-family: inherit;
+  line-height: inherit;
+}
+
+/* Carousel arrows are real <button>s now. */
+button.swiper-button {
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  cursor: pointer;
+}

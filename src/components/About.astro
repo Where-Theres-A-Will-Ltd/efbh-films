@@ -1,0 +1,45 @@
+---
+import Img from './Img.astro';
+import { clients } from '../data/site';
+---
+
+<section id="about-long" class="section_long-about">
+  <div class="padding-global padding-section-large">
+    <div class="container-medium">
+      <div class="max-width-large align-center">
+        <div class="margin-bottom margin-xhuge">
+          <div class="content_rich-text">
+            <div class="text-rich-text text-align-center w-richtext">
+              <h2 class="heading">Story-led filmmaker and photographer working across golf, brands and the outdoors. </h2>
+              <p>I’m Ed, the filmmaker and photographer behind EFBH Films.</p>
+              <p>
+                I work with brands, clubs and organisations to create film and photography that feels considered, human and useful — from early creative planning through production and post-production.
+              </p>
+              <p>
+                Golf is a big part of my work, alongside outdoor, lifestyle and founder-led projects. I’m particularly interested in the people, places and experiences behind a story, creating work with depth rather than simply making things look good.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="margin-bottom margin-medium">
+          <div class="page-headings text-align-center">
+            <h2 class="font-chunko text-size-huge text-color-secondary">previous clients</h2>
+          </div>
+        </div>
+        <div class="logos_component">
+          {
+            clients.map((c) => (
+              <div class:list={['logo_wrapper', { 'is-centered': c.centered }]}>
+                {c.optimised ? (
+                  <Img src={c.src} alt={c.alt} class="logos_image" sizes="(max-width: 479px) 100vw, (max-width: 767px) 29vw, (max-width: 991px) 28vw, 235px" />
+                ) : (
+                  <img src={c.src} loading="lazy" alt={c.alt} class:list={['logos_image', c.extraClass]} />
+                )}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

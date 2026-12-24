@@ -1,0 +1,37 @@
+---
+/**
+ * Enquiry form. Submits to Web3Forms (https://web3forms.com) when
+ * PUBLIC_WEB3FORMS_KEY is set; the key decides which inbox receives enquiries.
+ * Until then it shows the error message instead of pretending to send.
+ * Swap the endpoint in src/scripts/contact-form.ts to use another service.
+ */
+import Button from './Button.astro';
+const accessKey = import.meta.env.PUBLIC_WEB3FORMS_KEY ?? '';
+---
+
+<div class="form-block w-form">
+  <form id="email-form" name="email-form" class="form" data-contact-form data-access-key={accessKey}>
+    <input type="hidden" name="subject" value="New enquiry from the EFBH Films website" />
+    <input type="hidden" name="from_name" value="EFBH Films website" />
+    <div class="form-field_wrap">
+      <input class="form-field w-input" autofocus maxlength="256" name="name" placeholder="Name" type="text" id="name" autocomplete="given-name" aria-label="Name" required />
+      <input class="form-field w-input" maxlength="256" name="surname" placeholder="Surname" type="text" id="surname" autocomplete="family-name" aria-label="Surname" />
+    </div>
+    <div class="form-field_wrap">
+      <input class="form-field w-input" maxlength="256" name="email" placeholder="Email" type="email" id="email" autocomplete="email" aria-label="Email" required />
+      <input class="form-field w-input" maxlength="256" name="phone" placeholder="Phone" type="tel" id="phone" autocomplete="tel" aria-label="Phone" />
+    </div>
+    <textarea placeholder="Message" maxlength="5000" id="message" name="message" class="text-field w-input" aria-label="Message" required></textarea>
+    <div class="button-form">
+      <Button submit label="Send enquiry" />
+    </div>
+    <!-- Spam trap: hidden from people, filled in by bots. -->
+    <input class="form-honeypot-field w-input" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  </form>
+  <div class="success-message w-form-done" role="status">
+    <div class="text-size-regular">Thank you! Your submission has been received!</div>
+  </div>
+  <div class="error-message w-form-fail" role="alert">
+    <div>Oops! Something went wrong while submitting the form.</div>
+  </div>
+</div>

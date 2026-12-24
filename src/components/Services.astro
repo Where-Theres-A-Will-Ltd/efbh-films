@@ -1,0 +1,12 @@
+---
+import CardGrid from './CardGrid.astro';
+import { services } from '../data/site';
+---
+
+<section id="film-types" class="section_location">
+  <div class="padding-global">
+    <div class="container-medium">
+      <CardGrid items={services} gridClass="work_grid" />
+    </div>
+  </div>
+</section>
